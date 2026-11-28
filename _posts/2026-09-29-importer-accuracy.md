@@ -4,6 +4,9 @@ category: news
 author: smokku
 ---
 
+SGU Tracker now gets closer to the original tempo on Rob Hubbard's SIDs
+and keeps the pitch in tune on YM2151 VGM rips.
+
 The jukebox was a great stress test for the importers. Listening to hundreds of
 tunes in a row finds things that a handful of favourites never do.
 

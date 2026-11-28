@@ -4,8 +4,7 @@ category: news
 author: smokku
 ---
 
-Remember **SGU-1 does POKEY**? Well, I haven't been
-listening carefully enough.
+SGU Tracker now models POKEY's high-pass voices when it imports Atari tunes.
 
 POKEY can high-pass filter one channel with another, and many Atari tunes use it
 for that crispy sound. SGU Tracker now models those voices, together with
