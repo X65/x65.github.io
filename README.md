@@ -13,32 +13,42 @@ Modern 8-bit Computer
 It blends the core principles of 8-bit computing with modern hardware components, making it practical and capable of handling everyday tasks.
 
 <div class="hero-split">
-<div><span class="emu-gallery"><img id="emu-gallery-image" src="/emu/roms/mixed_modes.gif" data-fallback="/emu/roms/mixed_modes.png" alt="X65 emulator demo"><a id="emu-gallery-link" href="/emu/?rom=roms/mixed_modes.xex#Emu"></a></span></div>
+<div><span class="emu-gallery"><a id="emu-gallery-link" href="/emu/?rom=roms/mixed_modes.xex#Emu"><img id="emu-gallery-image" src="/emu/roms/mixed_modes.gif" data-fallback="/emu/roms/mixed_modes.png" alt="Run Mixed Display Modes in Emu"></a></span></div>
 <div><a href="/timeline.html"><img src="/media/2025-07-21_DEV-board.png" alt="X65 DEV-board"></a></div>
 </div>
 
 <script>
 (function () {
-  var demos = [
+  var entries = [
 {% for item in site.data.emu %}{% if item.gallery %}    {
-      rom: "{% unless item.xex contains 'http' %}roms/{% endunless %}{{ item.xex }}",
+      href: "/emu/?rom={% unless item.xex contains 'http' %}roms/{% endunless %}{{ item.xex }}#Emu",
+      alt: "Run {{ item.xex }} in Emu",
       src: "/emu/roms/{% if item.gallery == true %}{{ item.img | replace: '.png', '.gif' }}{% else %}{{ item.img }}{% endif %}",
-      png: "/emu/roms/{{ item.img }}"
+      fallback: "/emu/roms/{{ item.img }}"
     },
-{% endif %}{% endfor %}  ];
+{% endif %}{% endfor %}{% for game in site.data.games %}    {
+      href: {{ game.url | jsonify }},
+      src: {{ game.image | jsonify }},
+      alt: {{ game.title | prepend: 'Play ' | append: ' on itch.io' | jsonify }}
+    },
+{% endfor %}  ];
   var image = document.getElementById('emu-gallery-image');
   var link = document.getElementById('emu-gallery-link');
-  var current = 'roms/mixed_modes.xex';
-  image.onerror = function () { image.src = image.getAttribute('data-fallback'); };
+  image.onerror = function () {
+    var fallback = image.getAttribute('data-fallback');
+    image.removeAttribute('data-fallback');
+    if (fallback) image.src = fallback;
+  };
   function swap() {
-    if (demos.length === 0) return;
+    if (entries.length === 0) return;
     var next;
-    do { next = demos[Math.floor(Math.random() * demos.length)]; }
-    while (demos.length > 1 && next.rom === current);
-    current = next.rom;
-    image.setAttribute('data-fallback', next.png);
+    do { next = entries[Math.floor(Math.random() * entries.length)]; }
+    while (entries.length > 1 && next.href === link.getAttribute('href'));
+    if (next.fallback) image.setAttribute('data-fallback', next.fallback);
+    else image.removeAttribute('data-fallback');
+    link.href = next.href;
+    image.alt = next.alt;
     image.src = next.src;
-    link.href = '/emu/?rom=' + next.rom + '#Emu';
   }
   setInterval(swap, 30000);
 })();
